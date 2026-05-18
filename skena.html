@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOP JUDOL — Sadar Hukum, Selamatkan Generasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --bg-elevated: #12121a;
+            --card: #16161f;
+            --card-hover: #1c1c28;
+            --border: #2a2a3a;
+            --fg: #f0ece4;
+            --fg-muted: #8a8694;
+            --accent: #e63946;
+            --accent-glow: rgba(230, 57, 70, 0.3);
+            --accent-secondary: #f4a261;
+            --accent-tertiary: #2a9d8f;
+            --danger: #d90429;
+            --success: #06d6a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-display { font-family: 'Playfair Display', serif; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+        /* Animated background */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(230,57,70,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 30%, rgba(244,162,97,0.05) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 80%, rgba(42,157,143,0.04) 0%, transparent 50%);
+            animation: bgDrift 20s ease-in-out infinite alternate;
+        }
+        @keyframes bgDrift {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-3%, 2%) rotate(2deg); }
+        }
+
+        /* Noise overlay */
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Grid pattern */
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 0;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: floatParticle linear infinite;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Glowing line */
+        .glow-line {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Card styles */
+        .law-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .law-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .law-card:hover::before { transform: scaleX(1); }
+        .law-card:hover {
+            border-color: rgba(230,57,70,0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 30px var(--accent-glow);
+        }
+
+        /* Impact card */
+        .impact-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .impact-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+        .impact-card .icon-ring {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .impact-card:hover .icon-ring {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Stat counter */
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        /* Quiz styles */
+        .quiz-option {
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            width: 100%;
+            color: var(--fg);
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+        .quiz-option:hover:not(.selected):not(.correct):not(.wrong) {
+            border-color: var(--accent-secondary);
+            background: var(--card-hover);
+        }
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(6,214,160,0.1);
+            color: var(--success);
+        }
+        .quiz-option.wrong {
+            border-color: var(--danger);
+            background: rgba(217,4,41,0.1);
+            color: var(--danger);
+        }
+        .quiz-option.selected {
+            border-color: var(--accent);
+        }
+
+        /* Progress bar */
+        .progress-track {
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+            border-radius: 3px;
+            transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 28px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 3px solid var(--accent);
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timeline-dot::after {
+            content: '';
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #c1121f);
+            color: white;
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .btn-primary:hover::before { transform: translateX(100%); }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--fg);
+            padding: 0.875rem 2rem;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(230,57,70,0.05);
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .toast {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 380px;
+        }
+        .toast.toast-out { animation: toastOut 0.3s ease forwards; }
+        @keyframes toastIn {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes toastOut {
+            to { transform: translateX(120%); opacity: 0; }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 1rem;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal-content {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 560px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Input */
+        .form-input {
+            width: 100%;
+            background: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            color: var(--fg);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--accent); }
+        .form-input::placeholder { color: var(--fg-muted); }
+
+        /* FAQ accordion */
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+        .faq-item.open { border-color: rgba(230,57,70,0.4); }
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            background: var(--card);
+            transition: background 0.3s ease;
+            user-select: none;
+        }
+        .faq-question:hover { background: var(--card-hover); }
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--accent);
+        }
+        .faq-item.open .faq-question i { transform: rotate(180deg); }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-item.open .faq-answer { max-height: 300px; }
+        .faq-answer-inner {
+            padding: 0 1.5rem 1.25rem;
+            color: var(--fg-muted);
+            line-height: 1.7;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav */
+        .nav-glass {
+            background: rgba(10,10,15,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .nav-link {
+            color: var(--fg-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover { color: var(--fg); }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-top:hover { transform: translateY(-3px); }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Redacted text effect */
+        .redacted {
+            position: relative;
+            display: inline;
+        }
+        .redacted::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1.1em;
+            background: var(--accent);
+            transform: translateY(-50%);
+            animation: redactReveal 3s ease forwards;
+            animation-delay: 2s;
+            opacity: 0.85;
+        }
+        @keyframes redactReveal {
+            0% { width: 100%; opacity: 0.85; }
+            100% { width: 0%; opacity: 0; }
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        /* Marquee */
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+            width: max-content;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Pulsing ring */
+        .pulse-ring {
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+        @keyframes pulseRing {
+            0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+            50% { box-shadow: 0 0 0 15px transparent; }
+        }
+
+        /* Mobile nav */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(10,10,15,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        .mobile-menu a {
+            color: var(--fg);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Section label */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .section-label::before {
+            content: '';
+            width: 24px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .stat-number { font-size: 2rem; }
+            .hero-title { font-size: 2.5rem !important; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="noise-overlay"></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scroll to Top -->
+<button class="scroll-top" id="scrollTop" aria-label="Kembali ke atas">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#fakta" onclick="closeMobile()">Fakta</a>
+    <a href="#dampak" onclick="closeMobile()">Dampak</a>
+    <a href="#hukum" onclick="closeMobile()">Hukum</a>
+    <a href="#kuis" onclick="closeMobile()">Kuis</a>
+    <a href="#laporkan" onclick="closeMobile()">Lapor</a>
+    <a href="#faq" onclick="closeMobile()">FAQ</a>
+    <button onclick="closeMobile()" style="margin-top:1rem;background:none;border:2px solid var(--border);color:var(--fg);padding:0.75rem 2rem;border-radius:12px;cursor:pointer;font-family:inherit;font-size:1rem;">Tutup</button>
+</div>
+
+<!-- Navigation -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-[3000] px-4 md:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3 text-decoration-none" style="text-decoration:none;">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center pulse-ring" style="background:linear-gradient(135deg, var(--accent), var(--accent-secondary));">
+                <i class="fas fa-shield-halved text-white text-sm"></i>
+            </div>
+            <div>
+                <span class="font-extrabold text-lg" style="color:var(--fg);">STOP JUDOL</span>
+                <span class="block text-xs" style="color:var(--fg-muted);">Sadar Hukum</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#fakta" class="nav-link">Fakta</a>
+            <a href="#dampak" class="nav-link">Dampak</a>
+            <a href="#hukum" class="nav-link">Hukum</a>
+            <a href="#kuis" class="nav-link">Kuis</a>
+            <a href="#laporkan" class="nav-link">Lapor</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+        </div>
+        <div class="hidden md:block">
+            <button class="btn-primary" onclick="document.getElementById('kuis').scrollIntoView({behavior:'smooth'})" style="padding:0.625rem 1.5rem;font-size:0.875rem;">
+                <i class="fas fa-brain" style="margin-right:0.4rem;"></i>Uji Pemahamanmu
+            </button>
+        </div>
+        <button class="md:hidden" onclick="openMobile()" style="background:none;border:none;color:var(--fg);font-size:1.5rem;cursor:pointer;" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center px-4 pt-20" id="hero">
+    <div class="hero-bg"></div>
+    <div class="grid-pattern"></div>
+    <div id="particles" class="absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center">
+        <div class="mb-6">
+            <span class="badge" style="background:rgba(230,57,70,0.12);color:var(--accent);border:1px solid rgba(230,57,70,0.25);">
+                <i class="fas fa-circle-exclamation"></i> Kampanye Sadar Hukum 2025
+            </span>
+        </div>
+
+        <h1 class="font-display hero-title mb-6" style="font-size:clamp(2.5rem, 7vw, 5rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;">
+            Judi Online Bukan <br>
+            <span class="redacted" style="color:var(--accent);">Permainan</span><span class="typing-cursor"></span>
+        </h1>
+
+        <p class="text-lg md:text-xl max-w-2xl mx-auto mb-10" style="color:var(--fg-muted);line-height:1.8;">
+            Setiap hari, <strong style="color:var(--fg);">rata-rata Rp 1,3 triliun</strong> uang Indonesia mengalir ke situs judi online luar negeri. Uang itu bisa membangun 500 sekolah. Sadari bahayanya, kenali hukumnya, selamatkan generasimu.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <button class="btn-primary" onclick="document.getElementById('fakta').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-arrow-down" style="margin-right:0.5rem;"></i>Pelajari Lebih Lanjut
+            </button>
+            <button class="btn-outline" onclick="document.getElementById('laporkan').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-flag" style="margin-right:0.5rem;"></i>Lapor Sekarang
+            </button>
+        </div>
+
+        <!-- Stats preview -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            <div class="stat-item" style="background:var(--card);border-radius:16px;border:1px solid var(--border);">
+                <div class="stat-number" data-target="3.5" data-suffix="M">0</div>
+                <div class="text-sm mt-1" style="color:var(--fg-muted);">Pemain Aktif di Indonesia</div>
+            </div>
+            <div class="stat-item" style="background:var(--card);border-radius:16px;border:1px solid var(--border);">
+                <div class="stat-number" data-target="1.3" data-suffix="T">0</div>
+                <div class="text-sm mt-1" style="color:var(--fg-muted);">Kerugian per Hari (Rp)</div>
+            </div>
+            <div class="stat-item" style="background:var(--card);border-radius:16px;border:1px solid var(--border);">
+                <div class="stat-number" data-target="62" data-suffix="%">0</div>
+                <div class="text-sm mt-1" style="color:var(--fg-muted);">Korban Berusia 17-25 Tahun</div>
+            </div>
+            <div class="stat-item" style="background:var(--card);border-radius:16px;border:1px solid var(--border);">
+                <div class="stat-number" data-target="12" data-suffix="T">0</div>
+                <div class="text-sm mt-1" style="color:var(--fg-muted);">Kerugian per Tahun (Rp)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+        <span class="text-xs" style="color:var(--fg-muted);">Scroll</span>
+        <div class="w-5 h-8 rounded-full border-2 flex justify-center pt-1.5" style="border-color:var(--fg-muted);">
+            <div class="w-1 h-2 rounded-full" style="background:var(--fg-muted);animation:scrollBounce 2s ease infinite;"></div>
+        </div>
+    </div>
+    <style>
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(6px); opacity: 0.3; }
+        }
+    </style>
+</header>
+
+<!-- Marquee Warning -->
+<div class="overflow-hidden py-4" style="background:rgba(230,57,70,0.08);border-top:1px solid rgba(230,57,70,0.15);border-bottom:1px solid rgba(230,57,70,0.15);">
+    <div class="marquee-track">
+        <span class="flex items-center gap-8 px-4 text-sm font-semibold" style="color:var(--accent);white-space:nowrap;">
+            <span><i class="fas fa-triangle-exclamation mr-2"></i>Judi online adalah tindak pidana menurut UU No. 1 Tahun 2024</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-gavel mr-2"></i>Ancaman hukuman: Maksimal 10 tahun penjara</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-handcuffs mr-2"></i>Pemain, bandar, dan afiliator semua bisa dipidana</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-shield-halved mr-2"></i>Lindungi dirimu dan temanmu dari jerat judi online</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-users mr-2"></i>Kominfo telah memblokir 1,2 juta lebih situs judi online</span>
+            <span style="color:var(--border);">|</span>
+        </span>
+        <span class="flex items-center gap-8 px-4 text-sm font-semibold" style="color:var(--accent);white-space:nowrap;">
+            <span><i class="fas fa-triangle-exclamation mr-2"></i>Judi online adalah tindak pidana menurut UU No. 1 Tahun 2024</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-gavel mr-2"></i>Ancaman hukuman: Maksimal 10 tahun penjara</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-handcuffs mr-2"></i>Pemain, bandar, dan afiliator semua bisa dipidana</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-shield-halved mr-2"></i>Lindungi dirimu dan temanmu dari jerat judi online</span>
+            <span style="color:var(--border);">|</span>
+            <span><i class="fas fa-users mr-2"></i>Kominfo telah memblokir 1,2 juta lebih situs judi online</span>
+            <span style="color:var(--border);">|</span>
+        </span>
+    </div>
+</div>
+
+<!-- Fakta Section -->
+<section id="fakta" class="py-24 px-4 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <div class="section-label justify-center">Fakta & Data</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Angka Tidak Berbohong</h2>
+            <p class="max-w-2xl mx-auto" style="color:var(--fg-muted);line-height:1.8;">Data dari Kementerian terkait menunjukkan bahwa judi online telah menjadi epidemi serius yang menggerogoti ekonomi dan moral bangsa.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-16">
+            <div class="law-card reveal" style="transition-delay:0.1s;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(230,57,70,0.12);">
+                    <i class="fas fa-money-bill-trend-up text-xl" style="color:var(--accent);"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Triliunan Rupiah Hilang</h3>
+                <p style="color:var(--fg-muted);line-height:1.7;">Setiap hari Rp 1,3 triliun mengalir ke luar negeri melalui situs judi online. Dalam setahun, kerugian mencapai Rp 476 triliun — setara APBD ratusan daerah.</p>
+            </div>
+            <div class="law-card reveal" style="transition-delay:0.2s;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(244,162,97,0.12);">
+                    <i class="fas fa-user-graduate text-xl" style="color:var(--accent-secondary);"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Mengincar Pelajar</h3>
+                <p style="color:var(--fg-muted);line-height:1.7;">62% korban judi online berusia 17-25 tahun. Modus operandi mulai dari iklan di game online, endorse influencer, hingga link di grup WhatsApp sekolah.</p>
+            </div>
+            <div class="law-card reveal" style="transition-delay:0.3s;">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(42,157,143,0.12);">
+                    <i class="fas fa-link text-xl" style="color:var(--accent-tertiary);"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Jaringan Terorganisir</h3>
+                <p style="color:var(--fg-muted);line-height:1.7;">Di balik layar, sindikat internasional mengoperasikan ratusan server di Kamboja, Filipina, dan Myanmar. Mereka merekrut WNI sebagai admin, CS, hingga afiliator.</p>
+            </div>
+        </div>
+
+        <!-- Timeline modus operandi -->
+        <div class="reveal">
+            <h3 class="text-2xl font-bold mb-8 text-center">Modus Operandi: Cara Mereka Memancing Korban</h3>
+            <div class="max-w-2xl mx-auto">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="law-card" style="padding:1.5rem;">
+                        <span class="badge mb-3" style="background:rgba(230,57,70,0.12);color:var(--accent);font-size:0.7rem;">TAHAP 1 — UMUMAN</span>
+                        <h4 class="font-bold text-lg mb-1">Iklan Menyesatkan</h4>
+                        <p class="text-sm" style="color:var(--fg-muted);">Iklan di media sosial, game, dan website dengan janji "menang mudah", "bonus new member", "deposit pulsa". Menggunakan wajah artis/influencer tanpa izin.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="law-card" style="padding:1.5rem;">
+                        <span class="badge mb-3" style="background:rgba(244,162,97,0.12);color:var(--accent-secondary);font-size:0.7rem;">TAHAP 2 — PEMANCINGAN</span>
+                        <h4 class="font-bold text-lg mb-1">Bonus Awal yang Menggiurkan</h4>
+                        <p class="text-sm" style="color:var(--fg-muted);">Pemain baru sengaja dibuat menang di awal dengan nominal kecil. Ini memicu efek dopamin dan ilusi bahwa permainan "mudah dimenangkan".</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="law-card" style="padding:1.5rem;">
+                        <span class="badge mb-3" style="background:rgba(217,4,41,0.12);color:var(--danger);font-size:0.7rem;">TAHAP 3 — PERANGKAP</span>
+                        <h4 class="font-bold text-lg mb-1">Kalah Beruntun & "Chasing Loss"</h4>
+                        <p class="text-sm" style="color:var(--fg-muted);">Algoritma diatur agar pemain kalah berturut-turut. Pemain terjebak dalam siklus "chasing loss" — terus mengejar kekalahan dengan menambah taruhan.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="law-card" style="padding:1.5rem;">
+                        <span class="badge mb-3" style="background:rgba(6,214,160,0.12);color:var(--success);font-size:0.7rem;">TAHAP 4 — PENGGALANGAN</span>
+                        <h4 class="font-bold text-lg mb-1">Pinjaman & Teror Digital</h4>
+                        <p class="text-sm" style="color:var(--fg-muted);">Ketika uang habis, pemain diarahkan ke pinjaman online ilegal. Jika tidak mampu bayar, data pribadi disebar, kontak darurat diteror, dan diperas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Dampak Section -->
+<section id="dampak" class="py-24 px-4 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <div class="section-label justify-center">Dampak Nyata</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Bukan Sekadar Kalah Taruhan</h2>
+            <p class="max-w-2xl mx-auto" style="color:var(--fg-muted);line-height:1.8;">Dampak judi online jauh melampaui kerugian finansial. Ini menghancurkan mental, merusak hubungan sosial, dan merenggut masa depan generasi muda.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="impact-card reveal" style="transition-delay:0.05s;">
+                <div class="icon-ring mb-4" style="background:rgba(230,57,70,0.12);color:var(--accent);">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Gangguan Mental</h4>
+                <p class="text-sm" style="color:var(--fg-muted);line-height:1.7;">Depresi, kecemasan berat, insomnia, dan pikiran untuk bunuh diri. 40% korban mengalami gangguan mental yang membutuhkan penanganan profesional.</p>
+            </div>
+            <div class="impact-card reveal" style="transition-delay:0.1s;">
+                <div class="icon-ring mb-4" style="background:rgba(244,162,97,0.12);color:var(--accent-secondary);">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Bangkrut & Terlilit Utang</h4>
+                <p class="text-sm" style="color:var(--fg-muted);line-height:1.7;">Rata-rata korban kehilangan Rp 5-20 juta per bulan. Banyak yang terjerat pinjol dengan bunga mencekik hingga ratusan persen.</p>
+            </div>
+            <div class="impact-card reveal" style="transition-delay:0.15s;">
+                <div class="icon-ring mb-4" style="background:rgba(42,157,143,0.12);color:var(--accent-tertiary);">
+                    <i class="fas fa-heart-crack"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Rusaknya Hubungan</h4>
+                <p class="text-sm" style="color:var(--fg-muted);line-height:1.7;">Perceraian, konflik keluarga, kehilangan kepercayaan teman. Korban cenderung menyembunyikan kebiasaan judi hingga terlambat.</p>
+            </div>
+            <div class="impact-card reveal" style="transition-delay:0.2s;">
+                <div class="icon-ring mb-4" style="background:rgba(217,4,41,0.12);color:var(--danger);">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Masa Depan Terancam</h4>
+                <p class="text-sm" style="color:var(--fg-muted);line-height:1.7;">Pelajar putus sekolah, mahasiswa drop out, pencurian, hingga kriminalitas. Rekam jejak hukum menghantui karier seumur hidup.</p>
+            </div>
+        </div>
+
+        <!-- Testimonial-style quotes -->
+        <div class="grid md:grid-cols-2 gap-6 mt-12">
+            <div class="law-card reveal" style="border-left:4px solid var(--accent);transition-delay:0.1s;">
+                <i class="fas fa-quote-left text-2xl mb-4" style="color:var(--accent);opacity:0.4;"></i>
+                <p class="text-lg mb-4" style="line-height:1.8;font-style:italic;">"Awalnya cuma iseng deposit 50 ribu. Dua bulan kemudian, saya sudah terlilit utang 15 juta ke tiga pinjol berbeda. Saya hampir putus sekolah."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--accent);color:white;font-weight:700;">A</div>
+                    <div>
+                        <div class="font-semibold text-sm">Anonim</div>
+                        <div class="text-xs" style="color:var(--fg-muted);">Pelajar SMA, 17 tahun</div>
+                    </div>
+                </div>
+            </div>
+            <div class="law-card reveal" style="border-left:4px solid var(--accent-secondary);transition-delay:0.2s;">
+                <i class="fas fa-quote-left text-2xl mb-4" style="color:var(--accent-secondary);opacity:0.4;"></i>
+                <p class="text-lg mb-4" style="line-height:1.8;font-style:italic;">"Anak saya berubah drastis. Menyendiri, marah-marah, nilai sekolah anjlok. Ternyata ia judi online sejak 6 bulan lalu. Sebagai orang tua, saya merasa gagal."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:var(--accent-secondary);color:white;font-weight:700;">I</div>
+                    <div>
+                        <div class="font-semibold text-sm">Ibu Rina</div>
+                        <div class="text-xs" style="color:var(--fg-muted);">Orang tua korban, Surabaya</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Hukum Section -->
+<section id="hukum" class="py-24 px-4 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <div class="section-label justify-center">Landasan Hukum</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Ketahui Hukumnya</h2>
+            <p class="max-w-2xl mx-auto" style="color:var(--fg-muted);line-height:1.8;">Indonesia memiliki payung hukum lengkap untuk memberantas judi online. Sebagai warga negara, mengetahui hukum adalah bentuk pertahanan pertama.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="law-card reveal" style="transition-delay:0.1s;">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg, var(--accent), #c1121f);">
+                        <i class="fas fa-scale-balanced text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="badge mb-2" style="background:rgba(230,57,70,0.12);color:var(--accent);">UNDANG-UNDANG UTAMA</span>
+                        <h3 class="text-xl font-bold mb-2">UU No. 1 Tahun 2024</h3>
+                        <p class="text-sm mb-3" style="color:var(--fg-muted);line-height:1.7;">Perubahan Kedua atas UU No. 7 Tahun 2004 tentang Pengendalian Judi. Mencakup judi daring dan telah memperluas cakupan pidana.</p>
+                        <div class="p-3 rounded-lg" style="background:rgba(230,57,70,0.06);border:1px solid rgba(230,57,70,0.15);">
+                            <p class="text-sm font-semibold" style="color:var(--accent);"><i class="fas fa-gavel mr-2"></i>Ancaman: Pidana penjara maks. 10 tahun dan/atau denda maks. Rp 25 miliar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="law-card reveal" style="transition-delay:0.15s;">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg, var(--accent-secondary), #e76f51);">
+                        <i class="fas fa-laptop-code text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="badge mb-2" style="background:rgba(244,162,97,0.12);color:var(--accent-secondary);">DUNIA DIGITAL</span>
+                        <h3 class="text-xl font-bold mb-2">UU No. 11 Tahun 2008 (UU ITE)</h3>
+                        <p class="text-sm mb-3" style="color:var(--fg-muted);line-height:1.7;">Pasal 27 ayat (2) jo. Pasal 45: Setiap orang yang dengan sengaja dan tanpa hak mendistribusikan dan/atau mentransmisikan konten judi.</p>
+                        <div class="p-3 rounded-lg" style="background:rgba(244,162,97,0.06);border:1px solid rgba(244,162,97,0.15);">
+                            <p class="text-sm font-semibold" style="color:var(--accent-secondary);"><i class="fas fa-gavel mr-2"></i>Ancaman: Pidana penjara maks. 6 tahun dan/atau denda maks. Rp 1 miliar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="law-card reveal" style="transition-delay:0.2s;">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg, var(--accent-tertiary), #1a7a6e);">
+                        <i class="fas fa-shield-halved text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="badge mb-2" style="background:rgba(42,157,143,0.12);color:var(--accent-tertiary);">PERLINDUNGAN ANAK</span>
+                        <h3 class="text-xl font-bold mb-2">UU No. 35 Tahun 2014 (PA)</h3>
+                        <p class="text-sm mb-3" style="color:var(--fg-muted);line-height:1.7;">Perlindungan Anak dari kekerasan, eksploitasi, dan penelantaran. Judi online termasuk bentuk eksploitasi ekonomi terhadap anak.</p>
+                        <div class="p-3 rounded-lg" style="background:rgba(42,157,143,0.06);border:1px solid rgba(42,157,143,0.15);">
+                            <p class="text-sm font-semibold" style="color:var(--accent-tertiary);"><i class="fas fa-gavel mr-2"></i>Ancaman: Pidana penjara maks. 15 tahun dan denda maks. Rp 5 miliar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="law-card reveal" style="transition-delay:0.25s;">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style="background:linear-gradient(135deg, #7209b7, #560bad);">
+                        <i class="fas fa-money-bill-transfer text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="badge mb-2" style="background:rgba(114,9,183,0.12);color:#b07ee8;">TPPU</span>
+                        <h3 class="text-xl font-bold mb-2">UU No. 8 Tahun 2010 (TPPU)</h3>
+                        <p class="text-sm mb-3" style="color:var(--fg-muted);line-height:1.7;">Tindak Pidana Pencucian Uang. Transaksi judi online sering disamarkan melalui rekening pengepul, e-wallet, dan kripto.</p>
+                        <div class="p-3 rounded-lg" style="background:rgba(114,9,183,0.06);border:1px solid rgba(114,9,183,0.15);">
+                            <p class="text-sm font-semibold" style="color:#b07ee8;"><i class="fas fa-gavel mr-2"></i>Ancaman: Pidana penjara maks. 20 tahun dan denda maks. Rp 100 miliar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Poin penting -->
+        <div class="mt-12 law-card reveal" style="background:linear-gradient(135deg, rgba(230,57,70,0.08), rgba(244,162,97,0.05));border-color:rgba(230,57,70,0.25);">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--accent);">
+                    <i class="fas fa-circle-info text-white text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-3">Poin Penting yang Harus Kamu Tahu</h3>
+                    <div class="grid sm:grid-cols-2 gap-3">
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1 flex-shrink-0" style="color:var(--success);"></i>
+                            <span class="text-sm" style="color:var(--fg-muted);">Pemain judi online BISA dipidana, bukan hanya bandar</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1 flex-shrink-0" style="color:var(--success);"></i>
+                            <span class="text-sm" style="color:var(--fg-muted);">Mempromosikan judi online = ikut bertanggung jawab pidana</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1 flex-shrink-0" style="color:var(--success);"></i>
+                            <span class="text-sm" style="color:var(--fg-muted);">Anak di bawah umur mendapat perlindungan ganda dari hukum</span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <i class="fas fa-check-circle mt-1 flex-shrink-0" style="color:var(--success);"></i>
+                            <span class="text-sm" style="color:var(--fg-muted);">Menjadi afiliator/referral judi = ikut pidana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Kuis Interaktif -->
+<section id="kuis" class="py-24 px-4 relative">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <div class="section-label justify-center">Kuis Interaktif</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Seberapa Paham Kamu?</h2>
+            <p style="color:var(--fg-muted);">Jawab 8 pertanyaan berikut untuk menguji pemahamanmu tentang hukum dan bahaya judi online.</p>
+        </div>
+
+        <div class="law-card reveal" id="quizContainer">
+            <!-- Progress -->
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-sm font-semibold" id="quizProgress" style="color:var(--fg-muted);">Soal 1 dari 8</span>
+                <span class="text-sm font-bold" id="quizScore" style="color:var(--accent);">Skor: 0</span>
+            </div>
+            <div class="progress-track mb-6">
+                <div class="progress-fill" id="quizProgressBar" style="width:12.5%;"></div>
+            </div>
+
+            <!-- Question -->
+            <div id="quizQuestion">
+                <h3 class="text-xl font-bold mb-6" id="questionText"></h3>
+                <div class="flex flex-col gap-3" id="questionOptions"></div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between mt-6" id="quizNav">
+                <div></div>
+                <button class="btn-primary" id="nextBtn" onclick="nextQuestion()" style="display:none;">
+                    Selanjutnya <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+
+            <!-- Result (hidden) -->
+            <div id="quizResult" style="display:none;" class="text-center py-8">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6" style="background:rgba(6,214,160,0.12);border:3px solid var(--success);">
+                    <i class="fas fa-trophy text-4xl" style="color:var(--success);"></i>
+                </div>
+                <h3 class="text-3xl font-bold mb-2">Kuis Selesai</h3>
+                <p class="text-lg mb-2" style="color:var(--fg-muted);">Skor Akhir Kamu:</p>
+                <div class="text-5xl font-black mb-4" style="background:linear-gradient(135deg, var(--accent), var(--accent-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;" id="finalScore"></div>
+                <p class="mb-6" id="finalMessage" style="color:var(--fg-muted);"></p>
+                <button class="btn-primary" onclick="resetQuiz()">
+                    <i class="fas fa-redo mr-2"></i>Ulangi Kuis
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Lapor Section -->
+<section id="laporkan" class="py-24 px-4 relative">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <div class="section-label justify-center">Aksi Nyata</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Jangan Diam, Lapor!</h2>
+            <p class="max-w-2xl mx-auto" style="color:var(--fg-muted);line-height:1.8;">Menjadi sadar hukum berarti tahu kapan harus bertindak. Jika kamu menemukan aktivitas judi online, laporkan melalui saluran resmi berikut.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            <div class="law-card reveal text-center" style="transition-delay:0.05s;">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(230,57,70,0.12);">
+                    <i class="fas fa-phone text-2xl" style="color:var(--accent);"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Kemkominfo</h4>
+                <p class="text-sm mb-3" style="color:var(--fg-muted);">Laporkan situs judi online untuk diblokir</p>
+                <a href="https://aduankonten.id" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold" style="color:var(--accent);text-decoration:none;">
+                    aduankonten.id <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+            </div>
+            <div class="law-card reveal text-center" style="transition-delay:0.1s;">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(244,162,97,0.12);">
+                    <i class="fab fa-whatsapp text-2xl" style="color:var(--accent-secondary);"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">Polisi 110</h4>
+                <p class="text-sm mb-3" style="color:var(--fg-muted);">Laporan langsung ke Kepolisian RI</p>
+                <span class="text-sm font-semibold" style="color:var(--accent-secondary);">WhatsApp: 0811-123-110</span>
+            </div>
+            <div class="law-card reveal text-center" style="transition-delay:0.15s;">
+                <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style="background:rgba(42,157,143,0.12);">
+                    <i class="fas fa-envelope text-2xl" style="color:var(--accent-tertiary);"></i>
+                </div>
+                <h4 class="font-bold text-lg mb-2">OJK & Bank</h4>
+                <p class="text-sm mb-3" style="color:var(--fg-muted);">Laporkan rekening pengepul judi</p>
+                <a href="https://ojk.go.id" target="_blank" class="inline-flex items-center gap-2 text-sm font-semibold" style="color:var(--accent-tertiary);text-decoration:none;">
+                    ojk.go.id <i class="fas fa-external-link-alt text-xs"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Form laporan internal -->
+        <div class="max-w-2xl mx-auto reveal">
+            <div class="law-card">
+                <h3 class="text-xl font-bold mb-2">Laporkan Lewat Platform Ini</h3>
+                <p class="text-sm mb-6" style="color:var(--fg-muted);">Laporanmu akan dicatat dan diteruskan ke pihak berwenang yang tepat.</p>
+                <form id="reportForm" onsubmit="submitReport(event)">
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Nama Pelapor</label>
+                            <input type="text" class="form-input" placeholder="Bisa anonim" id="rName" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Kontak</label>
+                            <input type="text" class="form-input" placeholder="Email / No. HP" id="rContact" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Jenis Laporan</label>
+                        <select class="form-input" id="rType" required>
+                            <option value="">Pilih jenis laporan</option>
+                            <option value="iklan">Iklan judi online</option>
+                            <option value="link">Link/grup judi online</option>
+                            <option value="rekening">Rekening pengepul</option>
+                            <option value="influencer">Influencer promosi judi</option>
+                            <option value="korban">Minta bantuan untuk korban</option>
+                            <option value="lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold mb-2">Detail Laporan</label>
+                        <textarea class="form-input" rows="4" placeholder="Jelaskan secara detail: kapan, di mana, siapa, bukti apa yang kamu miliki..." id="rDetail" required></textarea>
+                    </div>
+                    <div class="mb-6">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="rAnonim" class="mt-1" style="accent-color:var(--accent);">
+                            <span class="text-sm" style="color:var(--fg-muted);">Saya ingin laporan ini ditangani secara anonim. Identitas saya tidak akan dipublikasikan.</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        <i class="fas fa-paper-plane mr-2"></i>Kirim Laporan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- FAQ Section -->
+<section id="faq" class="py-24 px-4 relative">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+            <div class="section-label justify-center">FAQ</div>
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Pertanyaan Umum</h2>
+        </div>
+
+        <div class="flex flex-col gap-3" id="faqList">
+            <!-- Diisi oleh JS -->
+        </div>
+    </div>
+</section>
+
+<div class="glow-line max-w-4xl mx-auto"></div>
+
+<!-- Janji / Pledge Section -->
+<section class="py-24 px-4 relative">
+    <div class="max-w-3xl mx-auto text-center reveal">
+        <div class="section-label justify-center">Komitmen</div>
+        <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">Ambil Janjimu</h2>
+        <p class="mb-10" style="color:var(--fg-muted);line-height:1.8;">Mulai dari diri sendiri. Tulis namamu sebagai bukti bahwa kamu berkomitmen menjauhi judi online dan menyebarkan kesadaran hukum.</p>
+
+        <div class="law-card mb-8" style="text-align:left;">
+            <div class="flex items-start gap-3 mb-4">
+                <i class="fas fa-hand-point-right mt-1" style="color:var(--accent);"></i>
+                <p class="font-semibold" style="line-height:1.7;">Saya berjanji tidak akan berpartisipasi dalam segala bentuk judi online, tidak akan mempromosikannya, dan akan melaporkan jika menemukan aktivitas judi online di lingkungan saya.</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input type="text" class="form-input flex-1" placeholder="Tulis nama lengkapmu..." id="pledgeName">
+                <button class="btn-primary flex-shrink-0" onclick="submitPledge()">
+                    <i class="fas fa-signature mr-2"></i>Tanda Tangan Digital
+                </button>
+            </div>
+        </div>
+
+        <div id="pledgeList" class="flex flex-col gap-2">
+            <!-- Diisi oleh JS -->
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 px-4" style="background:var(--bg-elevated);border-top:1px solid var(--border);">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg, var(--accent), var(--accent-secondary));">
+                        <i class="fas fa-shield-halved text-white text-sm"></i>
+                    </div>
+                    <span class="font-extrabold text-lg">STOP JUDOL</span>
+                </div>
+                <p class="text-sm" style="color:var(--fg-muted);line-height:1.7;">Platform edukasi sadar hukum tentang bahaya judi online. Dibuat sebagai produk inovasi untuk Duta Pelajar Sadar Hukum 2025.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Navigasi</h4>
+                <div class="flex flex-col gap-2">
+                    <a href="#fakta" class="text-sm hover:underline" style="color:var(--fg-muted);text-decoration:none;">Fakta & Data</a>
+                    <a href="#dampak" class="text-sm hover:underline" style="color:var(--fg-muted);text-decoration:none;">Dampak</a>
+                    <a href="#hukum" class="text-sm hover:underline" style="color:var(--fg-muted);text-decoration:none;">Landasan Hukum</a>
+                    <a href="#kuis" class="text-sm hover:underline" style="color:var(--fg-muted);text-decoration:none;">Kuis Interaktif</a>
+                    <a href="#laporkan" class="text-sm hover:underline" style="color:var(--fg-muted);text-decoration:none;">Lapor Pelanggaran</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Sumber Referensi</h4>
+                <div class="flex flex-col gap-2 text-sm" style="color:var(--fg-muted);">
+                    <span>UU No. 1 Tahun 2024</span>
+                    <span>UU No. 11 Tahun 2008 (ITE)</span>
+                    <span>UU No. 35 Tahun 2014 (PA)</span>
+                    <span>UU No. 8 Tahun 2010 (TPPU)</span>
+                    <span>Data Kemkominfo RI</span>
+                </div>
+            </div>
+        </div>
+        <div class="glow-line mb-6"></div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm" style="color:var(--fg-muted);">2025 STOP JUDOL — Duta Pelajar Sadar Hukum. Dibuat untuk kebaikan bersama.</p>
+            <p class="text-sm" style="color:var(--fg-muted);"><i class="fas fa-heart mr-1" style="color:var(--accent);"></i> Generasi sadar hukum, Indonesia maju.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-content" id="modalContent">
+        <!-- Diisi oleh JS -->
+    </div>
+</div>
+
+<script>
+// ========== DATA ==========
+
+// Data kuis
+const quizData = [
+    {
+        q: "Menurut UU No. 1 Tahun 2024, apa ancaman pidana maksimal untuk pelaku judi online?",
+        options: [
+            "3 tahun penjara",
+            "5 tahun penjara",
+            "10 tahun penjara",
+            "15 tahun penjara"
+        ],
+        answer: 2,
+        explanation: "UU No. 1 Tahun 2024 mengatur ancaman pidana penjara maksimal 10 tahun dan/atau denda maksimal Rp 25 miliar bagi pelaku judi online."
+    },
+    {
+        q: "Apakah pemain judi online bisa dipidana?",
+        options: [
+            "Tidak, hanya bandar yang dipidana",
+            "Ya, pemain juga bisa dipidana",
+            "Hanya jika nilainya di atas 1 juta",
+            "Tergantung jenis permainannya"
+        ],
+        answer: 1,
+        explanation: "Dalam hukum Indonesia, pemain judi online BISA dipidana. Undang-undang tidak membedakan antara bandar dan pemain dalam konteks tindak pidana judi."
+    },
+    {
+        q: "Berapa persen korban judi online yang berusia 17-25 tahun?",
+        options: [
+            "25%",
+            "42%",
+            "62%",
+            "80%"
+        ],
+        answer: 2,
+        explanation: "Data menunjukkan 62% korban judi online berusia 17-25 tahun. Ini menunjukkan bahwa generasi muda adalah target utama sindikat judi online."
+    },
+    {
+        q: "Apa nama undang-undang yang secara khusus melindungi anak dari eksploitasi termasuk judi online?",
+        options: [
+            "UU Perlindungan Data Pribadi",
+            "UU Perlindungan Anak (UU PA)",
+            "UU Tindak Pidana Korupsi",
+            "UU Informasi dan Transaksi Elektronik"
+        ],
+        answer: 1,
+        explanation: "UU No. 35 Tahun 2014 tentang Perlindungan Anak melindungi anak dari segala bentuk eksploitasi, termasuk eksploitasi ekonomi melalui judi online."
+    },
+    {
+        q: "Jika seseorang membagikan link referral judi online di media sosial, tindakan tersebut termasuk...",
+        options: [
+            "Hanya berbagi informasi biasa",
+            "Tidak melanggar hukum karena bukan pemain",
+            "Ikut bertanggung jawab pidana sebagai promotor",
+            "Hanya melanggar etika media sosial"
+        ],
+        answer: 2,
+        explanation: "Mempromosikan, menyebarkan link, atau menjadi afiliator judi online termasuk tindak pidana. Kamu bisa dikenakan pasal pidana meskipun tidak langsung bermain."
+    },
+    {
+        q: "Berapa estimasi kerugian Indonesia per hari akibat judi online?",
+        options: [
+            "Rp 100 miliar",
+            "Rp 500 miliar",
+            "Rp 1,3 triliun",
+            "Rp 5 triliun"
+        ],
+        answer: 2,
+        explanation: "Data dari kementerian terkait menunjukkan rata-rata Rp 1,3 triliun per hari mengalir ke situs judi online luar negeri. Ini setara dengan pembangunan 500 sekolah per hari."
+    },
+    {
+        q: "Apa yang dimaksud dengan 'chasing loss' dalam konteks judi online?",
+        options: [
+            "Mengejar bonus dari situs judi",
+            "Terus mengejar kekalahan dengan menambah taruhan",
+            "Melacak uang yang sudah hilang",
+            "Strategi menang dalam judi"
+        ],
+        answer: 1,
+        explanation: "Chasing loss adalah kondisi psikologis di mana pemain terus menambah taruhan untuk mengejar kekalahan sebelumnya. Ini adalah jebakan utama yang membuat korban semakin terpuruk."
+    },
+    {
+        q: "Melalui mana kita bisa melaporkan situs judi online agar diblokir pemerintah?",
+        options: [
+            "Google Search Console",
+            "aduankonten.id (Kemkominfo)",
+            "Play Store / App Store",
+            "Media sosial saja sudah cukup"
+        ],
+        answer: 1,
+        explanation: "aduankonten.id adalah platform resmi Kemkominfo untuk melaporkan konten ilegal termasuk judi online. Laporan akan ditindaklanjuti dengan pemblokiran situs."
+    }
+];
+
+// Data FAQ
+const faqData = [
+    {
+        q: "Apakah saya bisa dipidana hanya karena mengklik iklan judi online?",
+        a: "Mengklik iklan judi online saja tidak otomatis menjadikan kamu pelaku pidana. Namun, jika kamu kemudian melakukan deposit, bermain, atau membagikan link tersebut ke orang lain, maka kamu bisa dijerat pasal pidana judi online."
+    },
+    {
+        q: "Bagaimana jika teman saya mengajak main judi online? Apa yang harus saya lakukan?",
+        a: "Tolak dengan tegas dan jelaskan risiko hukumnya. Jika memungkinkan, ingatkan bahwa judi online adalah tindak pidana. Kamu juga bisa melaporkan ajakan tersebut melalui kanal pelaporan resmi. Jangan ikut-ikutan hanya karena tekanan teman."
+    },
+    {
+        q: "Apakah game online yang memiliki elemen taruhan termasuk judi online?",
+        a: "Ya, jika game online meminta deposit uang asli dan ada elemen taruhan atau hadiah berupa uang, maka itu termasuk judi online dan melanggar hukum. Meskipun dikemas sebagai 'game', substansinya tetap judi."
+    },
+    {
+        q: "Bagaimana cara membantu keluarga yang sudah terjerat judi online?",
+        a: "Pertama, jangan memukul atau menghakimi. Kedua, cari bantuan profesional (psikolog, konselor adiksi). Ketiga, blokir akses ke situs judi dan batasi akses keuangan. Keempat, laporkan ke polisi jika ingin menindaklanjuti secara hukum. Terakhir, berikan dukungan emosional selama proses pemulihan."
+    },
+    {
+        q: "Apakah influencer yang mempromosikan judi online bisa dipidana?",
+        a: "Sangat bisa. Mempromosikan judi online sama dengan membantu penyebaran konten judi. Influencer bisa dikenakan UU ITE dan UU Judi. Beberapa kasus sudah ditangani oleh kepolisian dan influencer telah ditetapkan sebagai tersangka."
+    },
+    {
+        q: "Saya pernah main judi online tapi sudah berhenti. Apakah saya bisa dilaporkan?",
+        a: "Secara hukum, tindak pidana judi online bisa ditindaklanjuti berdasarkan bukti yang ada. Namun, jika kamu sudah berhenti dan tidak ada laporan, fokuslah pada pemulihan diri. Yang terpenting adalah jangan mengulanginya dan mulai menyebarkan kesadaran ke orang lain."
+    }
+];
+
+// Data janji (pledges) awal
+let pledges = [
+    { name: "Duta Pelajar Sadar Hukum", time: "Baru saja" },
+    { name: "Generasi Anti Judol", time: "Baru saja" },
+];
+
+// ========== QUIZ LOGIC ==========
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function renderQuestion() {
+    if (currentQuestion >= quizData.length) {
+        showResult();
+        return;
+    }
+    answered = false;
+    const q = quizData[currentQuestion];
+    document.getElementById('quizProgress').textContent = `Soal ${currentQuestion + 1} dari ${quizData.length}`;
+    document.getElementById('quizScore').textContent = `Skor: ${score}`;
+    document.getElementById('quizProgressBar').style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
+    document.getElementById('questionText').textContent = q.q;
+    document.getElementById('nextBtn').style.display = 'none';
+
+    const optionsContainer = document.getElementById('questionOptions');
+    optionsContainer.innerHTML = '';
+    q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerHTML = `<span style="color:var(--fg-muted);font-weight:700;margin-right:0.75rem;">${String.fromCharCode(65 + i)}.</span>${opt}`;
+        btn.onclick = () => selectAnswer(i, btn);
+        optionsContainer.appendChild(btn);
+    });
+}
+
+function selectAnswer(index, btn) {
+    if (answered) return;
+    answered = true;
+
+    const q = quizData[currentQuestion];
+    const allBtns = document.querySelectorAll('.quiz-option');
+
+    allBtns.forEach((b, i) => {
+        if (i === q.answer) {
+            b.classList.add('correct');
+        }
+        if (i === index && index !== q.answer) {
+            b.classList.add('wrong');
+        }
+        b.style.pointerEvents = 'none';
+    });
+
+    if (index === q.answer) {
+        score++;
+        document.getElementById('quizScore').textContent = `Skor: ${score}`;
+    }
+
+    // Tampilkan penjelasan
+    const explanation = document.createElement('div');
+    explanation.className = 'mt-4 p-4 rounded-lg text-sm';
+    explanation.style.cssText = index === q.answer
+        ? 'background:rgba(6,214,160,0.08);border:1px solid rgba(6,214,160,0.2);color:var(--success);'
+        : 'background:rgba(217,4,41,0.08);border:1px solid rgba(217,4,41,0.2);color:var(--danger);';
+    explanation.innerHTML = `<strong>${index === q.answer ? '<i class="fas fa-check-circle mr-1"></i> Benar!' : '<i class="fas fa-times-circle mr-1"></i> Kurang tepat.'}</strong> ${q.explanation}`;
+    document.getElementById('questionOptions').after(explanation);
+
+    document.getElementById('nextBtn').style.display = 'inline-flex';
+    document.getElementById('nextBtn').textContent = currentQuestion === quizData.length - 1 ? 'Lihat Hasil' : 'Selanjutnya';
+    if (currentQuestion < quizData.length - 1) {
+        document.getElementById('nextBtn').innerHTML = 'Selanjutnya <i class="fas fa-arrow-right ml-2"></i>';
+    } else {
+        document.getElementById('nextBtn').innerHTML = '<i class="fas fa-flag-checkered mr-2"></i>Lihat Hasil';
+    }
+}
+
+function nextQuestion() {
+    currentQuestion++;
+    // Hapus penjelasan sebelumnya
+    const existingExplanation = document.querySelector('#questionOptions + div');
+    if (existingExplanation) existingExplanation.remove();
+    renderQuestion();
+}
+
+function showResult() {
+    document.getElementById('quizQuestion').style.display = 'none';
+    document.getElementById('quizNav').style.display = 'none';
+    document.getElementById('quizResult').style.display = 'block';
+    document.getElementById('finalScore').textContent = `${score} / ${quizData.length}`;
+
+    let message = '';
+    const pct = score / quizData.length;
+    if (pct === 1) message = 'Sempurna! Kamu benar-benar sadar hukum. Jadilah duta untuk teman-temanmu!';
+    else if (pct >= 0.75) message = 'Bagus sekali! Pemahamanmu sudah sangat baik. Terus tingkatkan!';
+    else if (pct >= 0.5) message = 'Cukup baik, tapi masih ada yang perlu dipelajari. Baca lagi bagian hukum di atas ya!';
+    else message = 'Perlu belajar lagi. Judi online adalah bahaya serius dan kamu perlu memahami hukumnya. Baca seluruh halaman ini!';
+    document.getElementById('finalMessage').textContent = message;
+}
+
+function resetQuiz() {
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+    document.getElementById('quizQuestion').style.display = 'block';
+    document.getElementById('quizNav').style.display = 'flex';
+    document.getElementById('quizResult').style.display = 'none';
+    renderQuestion();
+}
+
+// ========== FAQ LOGIC ==========
+function renderFAQ() {
+    const container = document.getElementById('faqList');
+    faqData.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'faq-item reveal';
+        div.style.transitionDelay = `${i * 0.05}s`;
+        div.innerHTML = `
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>${item.q}</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <div class="faq-answer-inner">${item.a}</div>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function toggleFAQ(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    // Tutup semua
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+}
+
+// ========== PLEDGE LOGIC ==========
+function renderPledges() {
+    const container = document.getElementById('pledgeList');
+    container.innerHTML = '';
+    pledges.forEach((p, i) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center gap-3 p-3 rounded-lg';
+        div.style.cssText = 'background:var(--card);border:1px solid var(--border);animation:toastIn 0.4s ease;';
+        const initials = p.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+        div.innerHTML = `
+            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold" style="background:linear-gradient(135deg, var(--accent), var(--accent-secondary));color:white;">${initials}</div>
+            <div class="flex-1 min-w-0">
+                <span class="text-sm font-semibold block truncate">${p.name}</span>
+                <span class="text-xs" style="color:var(--fg-muted);">${p.time}</span>
+            </div>
+            <i class="fas fa-check-circle" style="color:var(--success);"></i>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function submitPledge() {
+    const name = document.getElementById('pledgeName').value.trim();
+    if (!name) {
+        showToast('Silakan tulis nama lengkapmu terlebih dahulu.', 'warning');
+        return;
+    }
+    pledges.unshift({ name, time: 'Baru saja' });
+    renderPledges();
+    document.getElementById('pledgeName').value = '';
+    showToast(`Terima kasih, ${name}! Janjimu telah dicatat.`, 'success');
+}
+
+// ========== REPORT LOGIC ==========
+function submitReport(e) {
+    e.preventDefault();
+    const name = document.getElementById('rName').value.trim();
+    const contact = document.getElementById('rContact').value.trim();
+    const type = document.getElementById('rType').value;
+    const detail = document.getElementById('rDetail').value.trim();
+
+    if (!name || !contact || !type || !detail) {
+        showToast('Mohon lengkapi semua field yang diperlukan.', 'warning');
+        return;
+    }
+
+    // Simulasi pengiriman
+    showToast('Laporanmu berhasil dikirim dan akan ditindaklanjuti. Terima kasih sudah sadar hukum!', 'success');
+    document.getElementById('reportForm').reset();
+}
+
+// ========== TOAST ==========
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+
+    let icon = 'fa-circle-info';
+    let color = 'var(--accent-secondary)';
+    if (type === 'success') { icon = 'fa-check-circle'; color = 'var(--success)'; }
+    if (type === 'warning') { icon = 'fa-triangle-exclamation'; color = 'var(--accent-secondary)'; }
+    if (type === 'error') { icon = 'fa-times-circle'; color = 'var(--danger)'; }
+
+    toast.innerHTML = `<i class="fas ${icon}" style="color:${color};font-size:1.2rem;flex-shrink:0;"></i><span class="text-sm">${message}</span>`;
+    container.appendChild(toast);
+
+    setTimeout(() => {
+        toast.classList.add('toast-out');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+// ========== MODAL ==========
+function openModal(content) {
+    document.getElementById('modalContent').innerHTML = content;
+    document.getElementById('modal').classList.add('active');
+}
+function closeModal() {
+    document.getElementById('modal').classList.remove('active');
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ========== MOBILE MENU ==========
+function openMobile() { document.getElementById('mobileMenu').classList.add('active'); }
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('active'); }
+
+// ========== SCROLL TO TOP ==========
+const scrollTopBtn = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+        scrollTopBtn.classList.add('visible');
+    } else {
+        scrollTopBtn.classList.remove('visible');
+    }
+});
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ========== STAT COUNTER ANIMATION ==========
+function animateCounters() {
+    document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+        const target = parseFloat(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            // Easing
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = target * eased;
+
+            if (target >= 10) {
+                el.textContent = Math.round(current) + suffix;
+            } else {
+                el.textContent = current.toFixed(1) + suffix;
+            }
+
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    });
+}
+
+// ========== SCROLL REVEAL ==========
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+// ========== PARTICLES ==========
+function createParticles() {
+    const container = document.getElementById('particles');
+    const colors = ['var(--accent)', 'var(--accent-secondary)', 'var(--accent-tertiary)'];
+    for (let i = 0; i < 25; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        particle.style.animationDelay = (Math.random() * 10) + 's';
+        particle.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(particle);
+    }
+}
+
+// ========== INIT ==========
+document.addEventListener('DOMContentLoaded', () => {
+    createParticles();
+    renderQuestion();
+    renderFAQ();
+    renderPledges();
+
+    // Observe all reveal elements
+    setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    }, 100);
+
+    // Animate counters when hero is visible
+    const heroObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            animateCounters();
+            heroObserver.disconnect();
+        }
+    }, { threshold: 0.3 });
+    heroObserver.observe(document.getElementById('hero'));
+
+    // Keyboard support for modal
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeModal();
+            closeMobile();
+        }
+    });
+});
+</script>
+
+</body>
+</html>
